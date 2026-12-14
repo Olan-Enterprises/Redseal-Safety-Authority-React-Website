@@ -1,6 +1,22 @@
 @import "lenis/dist/lenis.css";
 @import "tailwindcss";
 
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("./assets/fonts/instrument-serif-regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("./assets/fonts/instrument-serif-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
 :root {
     --textShimmerRed: linear-gradient(to right, #f87171, #fca5a5, #ef4444, #dc2626, #ef4444, #f87171);
 }

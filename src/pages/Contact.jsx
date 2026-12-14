@@ -5,7 +5,12 @@ import ContactForm from "../components/ContactForm";
 import TopNavigation from "../components/TopNavigation";
 import WhatsAppFloatingWidget, { WhatsAppIcon } from "../components/WhatsAppFloatingWidget";
 
-import { redsealContactDetails } from "../contactDetails";
+import companyDetails from "../data/companyDetails.json";
+
+const { headquartersAddress } = companyDetails;
+const contactEmails = [companyDetails.email, ...companyDetails.additionalEmails];
+const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(headquartersAddress)}`;
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(headquartersAddress)}&z=15&output=embed`;
 
 function Contact() {
     const renderHeading = () => {
@@ -56,9 +61,9 @@ function Contact() {
                             <MapPin className="mt-0.5 size-5 shrink-0 text-red-600" />
                             <div>
                                 <p className="font-semibold text-neutral-900">Visit us</p>
-                                <p className="mt-1">{redsealContactDetails.address}</p>
+                                <p className="mt-1">{headquartersAddress}</p>
                                 <a
-                                    href={redsealContactDetails.directionsLink}
+                                    href={directionsLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     title="Open directions to Redseal Headquarters in Google Maps"
@@ -74,11 +79,11 @@ function Contact() {
                             <div>
                                 <p className="font-semibold text-neutral-900">Call us</p>
                                 <a
-                                    href={redsealContactDetails.phoneLink}
+                                    href={companyDetails.phoneLink}
                                     title="Call Redseal Headquarters"
                                     className="mt-1 inline-block underline-offset-4 hover:text-red-700 hover:underline"
                                 >
-                                    {redsealContactDetails.phone}
+                                    {companyDetails.phone}
                                 </a>
                             </div>
                         </div>
@@ -89,13 +94,13 @@ function Contact() {
                             <div>
                                 <p className="font-semibold text-neutral-900">WhatsApp</p>
                                 <a
-                                    href={redsealContactDetails.whatsappLink}
+                                    href={`https://wa.me/${companyDetails.whatsapp}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     title="Chat with Redseal Headquarters on WhatsApp"
-                                    className="mt-1 inline-block underline-offset-4 hover:text-emerald-700 hover:underline"
+                                    className="mt-1 inline-block underline-offset-4 hover:text-red-700 hover:underline"
                                 >
-                                    {redsealContactDetails.phone}
+                                    {companyDetails.whatsappPhone}
                                 </a>
                             </div>
                         </div>
@@ -105,7 +110,7 @@ function Contact() {
                                 <p className="font-semibold text-neutral-900">Email us</p>
                                 <ul className="mt-1 space-y-1">
                                     {
-                                        redsealContactDetails.emails.map(email => (
+                                        contactEmails.map(email => (
                                             <li key={email}>
                                                 <a
                                                     href={`mailto:${email}`}
@@ -124,15 +129,15 @@ function Contact() {
                             <Clock className="mt-0.5 size-5 shrink-0 text-red-600" />
                             <div>
                                 <p className="font-semibold text-neutral-900">Office hours</p>
-                                <p className="mt-1">{redsealContactDetails.hours}</p>
-                                <p className="mt-1">Weekend training on request</p>
+                                <p className="mt-1">{companyDetails.officeHours}</p>
+                                <p className="mt-1">{companyDetails.weekendHours}</p>
                             </div>
                         </div>
                     </address>
                 </div>
                 <iframe
-                    src={redsealContactDetails.mapEmbed}
-                    title="Map of Redseal Headquarters in Westville"
+                    src={mapEmbed}
+                    title={`Map of Redseal Headquarters in ${companyDetails.suburb}`}
                     className="block h-64 w-full border-0 border-t border-neutral-200 bg-neutral-100"
                     loading="lazy"
                     allowFullScreen

@@ -1,6 +1,6 @@
 import Lenis from "lenis";
 import { useRef, useState, useEffect, useLayoutEffect } from "react";
-import { ArrowRight, ArrowUpRight, Biohazard, BookBookmark, BriefcaseMedical, Calendar, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Drill, Flame, HardHat, History, Mail, MapPin, Phone, Play, Plus, Quote, Scale, ShieldCheck, Star, Target, Telescope, UserGroup } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Biohazard, BookBookmark, BriefcaseMedical, Calendar, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Drill, Flame, HardHat, History, Mail, MapPin, Phone, Plus, Quote, Scale, ShieldCheck, Star, Target, Telescope, UserGroup } from "lucide-react";
 
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
@@ -8,22 +8,23 @@ import TopNavigation from "../components/TopNavigation";
 import WhatsAppFloatingWidget from "../components/WhatsAppFloatingWidget";
 import ScrollToTopFloatingWidget from "../components/ScrollToTopFloatingWidget";
 
-import { redsealContactDetails } from "../contactDetails";
+import companyDetails from "../data/companyDetails.json";
 
 const CAROUSEL_AUTO_CYCLE_MILLISECONDS = 7000;
 const CAROUSEL_USER_INTERACTION_PAUSE_MILLISECONDS = 3000;
-const TICKER_NORMAL_VELOCITY_PIXELS = 5.0;
+const TICKER_NORMAL_VELOCITY_PIXELS = 2.0;
 const TICKER_DECELERATION_FACTOR = 0.04;
 const TICKER_ACCELERATION_FACTOR = 0.04;
 const TICKER_PHRASE_SPACING_PIXELS = 80;
 const REVIEW_AUTO_CYCLE_MILLISECONDS = 7000;
 
+const { headquartersAddress } = companyDetails;
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(headquartersAddress)}&z=15&output=embed`;
 const tickerPhrases = [
     "ACCREDITED SAFETY TRAINING",
     "SUBJECT MATTER EXPERTS",
     "PROMISED PROFESSIONALISM",
-    "RECOGNISED CERTIFICATION",
-    "ZERO HARM COMMITMENT"
+    "RECOGNISED CERTIFICATION"
 ];
 const carouselSlides = [
     {
@@ -72,6 +73,7 @@ const statisticsItems = [
 const servicesSnapshotItems = [
     {
         title: "Working At Heights",
+        courseId: "work-at-heights",
         unitStandard: "229998",
         shortTitle: "Working At Heights",
         saqaLink: "https://regqs.saqa.org.za/showUnitStandard.php?id=229998",
@@ -82,6 +84,7 @@ const servicesSnapshotItems = [
     },
     {
         title: "Basic Fire Fighting",
+        courseId: "fire-level-01",
         unitStandard: "12484",
         shortTitle: "Basic Fire Fighting",
         saqaLink: "https://allqs.saqa.org.za/showUnitStandard.php?id=12484",
@@ -92,6 +95,7 @@ const servicesSnapshotItems = [
     },
     {
         title: "First Aid Level I",
+        courseId: "first-aid-level-01",
         unitStandard: "119567",
         shortTitle: "First Aid Level I",
         saqaLink: "https://regqs.saqa.org.za/showUnitStandard.php?id=119567",
@@ -102,6 +106,7 @@ const servicesSnapshotItems = [
     },
     {
         title: "Legal Liability",
+        courseId: "legal-liability",
         unitStandard: "120344",
         shortTitle: "Legal Liability",
         saqaLink: "https://allqs.saqa.org.za/showUnitStandard.php?id=120344",
@@ -112,6 +117,7 @@ const servicesSnapshotItems = [
     },
     {
         title: "Hazard Identification & Risk Assessment",
+        courseId: "hira",
         unitStandard: "244383",
         shortTitle: "HIRA",
         saqaLink: "https://allqs.saqa.org.za/showUnitStandard.php?id=244383",
@@ -122,6 +128,7 @@ const servicesSnapshotItems = [
     },
     {
         title: "Power Tools",
+        courseId: "power-tools",
         unitStandard: "10255",
         shortTitle: "Power Tools",
         saqaLink: "https://regqs.saqa.org.za/showUnitStandard.php?id=10255",
@@ -157,39 +164,33 @@ const aboutSections = [
         commitment: "A proud heritage of protecting South African workforces."
     }
 ];
-const qualityFeatures = [
-    "Excellence in Every Detail",
-    "Trusted Expertise, Proven Results",
-    "Innovative Solutions Tailored for You",
-    "Your Vision, Our Commitment"
-];
 const teamMembers = [
     {
         name: "Taze Cockman",
         position: "RedSeal CEO",
-        imageSource: "src/assets/team_member_ceo.jpg",
+        imageSource: "src/assets/team_member_ceo.jpeg",
         imageAltText: "Taze Cockman, Chief Executive Officer at Redseal",
         isCeo: true
     },
     {
-        name: "Sipho Dlamini",
-        position: "Head of Training Operations",
-        imageSource: "src/assets/team_member_1.jpg",
-        imageAltText: "Sipho Dlamini, Head of Training Operations at Redseal",
+        name: "Bryce Carries",
+        position: "Marketing Manager",
+        imageSource: "src/assets/team_member_1.jpeg",
+        imageAltText: "Bryce Carries",
         isCeo: false
     },
     {
-        name: "Marco Pretorius",
-        position: "Lead Risk Assessment Auditor",
-        imageSource: "src/assets/team_member_2.jpg",
-        imageAltText: "Marco Pretorius, Lead Risk Assessment Auditor at Redseal",
+        name: "Megan Pearse",
+        position: "Administrator Officer",
+        imageSource: "src/assets/team_member_3.jpeg",
+        imageAltText: "Megan Pearse",
         isCeo: false
     },
     {
-        name: "Elena Khumalo",
-        position: "Compliance & Safety Officer",
-        imageSource: "src/assets/team_member_3.jpg",
-        imageAltText: "Elena Khumalo, Compliance and Safety Officer at Redseal",
+        name: "Ethol Canterbury",
+        position: "Civil Engineer",
+        imageSource: "src/assets/team_member_2.jpeg",
+        imageAltText: "Ethol Canterbury",
         isCeo: false
     }
 ];
@@ -278,7 +279,7 @@ const faqQuestions = [
     {
         category: "pricing",
         question: "How do I book a training session or request a corporate quote?",
-        answer: "You can book directly by contacting our consultation team via our contact form, requesting a quick quote online, or scheduling a 15-minute introductory consultation with our safety advisors."
+        answer: "Choose your courses, dates and venues on the Bookings page and submit your request at checkout. We’ll confirm availability and pricing before sending a PayFast payment link. For a corporate quote, use the contact form."
     },
     {
         category: "compliance",
@@ -783,7 +784,7 @@ function Home() {
             if(sliderPositionReference.current >= sliderSingleSetWidthReference.current) sliderPositionReference.current -= sliderSingleSetWidthReference.current;
 
             if(sliderTrackReference.current) {
-                const translationX = sliderPositionReference.current - sliderSingleSetWidthReference.current;
+                const translationX = -sliderPositionReference.current;
 
                 sliderTrackReference.current.style.transform = `translate3d(${translationX}px, 0, 0)`;
             }
@@ -1055,15 +1056,15 @@ function Home() {
                     className="flex flex-wrap items-center gap-4 pt-1"
                 >
                     <a
-                        href="/contact"
+                        href="/bookings"
                         title="Book accredited safety training with Redseal"
                         className="inline-flex items-center justify-center rounded-full bg-red-600 px-8 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 active:scale-95"
                     >
                         Book Now
                     </a>
                     <a
-                        href="tel:+27842084966"
-                        title="Call Redseal safety team at (+27) 84 208 4966"
+                        href={companyDetails.phoneLink}
+                        title={`Call Redseal safety team at ${companyDetails.phone}`}
                         className="inline-flex items-center justify-center rounded-full border border-neutral-300 bg-white px-8 py-3.5 text-base font-semibold text-neutral-800 shadow-xs transition-all hover:border-neutral-400 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 active:scale-95"
                     >
                         Call Us
@@ -1074,7 +1075,7 @@ function Home() {
     };
 
     const renderInfiniteTextSlider = () => {
-        // Renders the full-width ticker beneath the hero that scrolls text infinitely from left to right.
+        // Renders the full-width ticker beneath the hero that scrolls text infinitely from right to left.
         // Parameters: None.
         // Returns: JSX.Element - The rendered infinite text slider ticker element.
         // Example return: <div className="relative w-full...">...</div>.
@@ -1493,12 +1494,13 @@ function Home() {
                                                 }`}
                                             >
                                                 <a
-                                                    href="/services"
+                                                    href={`/bookings?course=${serviceItem.courseId}`}
                                                     title={`Schedule ${serviceItem.shortTitle}`}
                                                     className="home-service-booking pointer-events-auto flex max-w-full items-center self-end rounded-full bg-white font-bold text-neutral-950 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-500"
                                                 >
                                                     <serviceItem.Icon className="home-service-booking-icon shrink-0 text-red-600" />
                                                     <span className="min-w-0 truncate">Schedule {serviceItem.shortTitle}</span>
+                                                    <ChevronRight className="size-5" />
                                                 </a>
                                                 <div className="w-full min-w-0">
                                                     <a
@@ -1511,8 +1513,8 @@ function Home() {
                                                         <h3 className="home-service-title truncate font-extrabold tracking-tight">
                                                             {serviceItem.shortTitle}
                                                         </h3>
-                                                        <span className="text-xs font-semibold text-red-300">
-                                                            Unit standard {serviceItem.unitStandard}
+                                                        <span className="text-xs font-semibold text-red-400">
+                                                            Unit Standard: {serviceItem.unitStandard}
                                                         </span>
                                                     </a>
                                                     <p className="home-service-description mt-1.5 max-w-lg text-neutral-200">
@@ -1643,63 +1645,39 @@ function Home() {
     };
 
     const renderQualityShowcase = () => {
-        // Renders the quality showcase section with feature highlights and video overview preview
+        // Describes Redseal's approach to quality. Takes no parameters and returns JSX, e.g. <section>...</section>.
 
         return (
-            <section className="w-full bg-white py-16 sm:py-20">
-                <div className="mx-auto w-full px-3 min-[360px]:px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                        <div className="flex flex-col items-start lg:col-span-7 xl:col-span-6">
-                            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">
-                                Quality That Speaks for Itself
-                            </h2>
-                            <p className="mt-6 text-base leading-relaxed text-neutral-600 sm:text-lg">
-                                Our craftsmanship and attention to detail are evident in every project, ensuring long-lasting results that reflect our commitment to excellence. We let our work stand as a testament to our dedication to quality.
-                            </p>
-                            <div className="mt-8 flex flex-col gap-4 sm:gap-5">
-                                {
-                                    qualityFeatures.map((featureItem, featureIndex) => (
-                                        <div
-                                            key={`${featureItem}-${featureIndex}`}
-                                            className="flex items-center gap-3.5"
-                                        >
-                                            <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                                                <CheckCircle2 className="h-5 w-5" />
-                                            </span>
-                                            <span className="text-base font-semibold text-neutral-800 sm:text-lg">
-                                                {featureItem}
-                                            </span>
-                                        </div>
-                                    ))
-                                }
-                            </div>
-                            <div className="mt-10">
-                                <a
-                                    href="about"
-                                    title="Learn more about Redseal quality standards"
-                                    className="inline-flex items-center justify-center rounded-full bg-red-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700"
-                                >
-                                    Learn More
-                                </a>
-                            </div>
-                        </div>
-                        <div className="lg:col-span-5 xl:col-span-6">
-                            <div className="group relative overflow-hidden rounded-3xl shadow-xl">
-                                <img
-                                    src="src/assets/quality_showcase.jpg"
-                                    alt="Occupational safety engineers reviewing project blueprints and technical reports"
-                                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                />
-                                <div className="absolute inset-0 bg-neutral-950/20 transition-opacity duration-300 group-hover:bg-neutral-950/30" />
-                                <button
-                                    type="button"
-                                    title="Watch quality overview video"
-                                    className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-emerald-800/85 text-white shadow-2xl backdrop-blur-sm transition-all duration-300 hover:scale-110 active:scale-95 sm:h-20 sm:w-20"
-                                >
-                                    <Play className="ml-1 h-6 w-6 fill-white text-white sm:h-8 sm:w-8" />
-                                </button>
-                            </div>
-                        </div>
+            <section
+                aria-labelledby="quality-heading"
+                className="bg-neutral-950 px-5 py-16 text-white sm:px-8 sm:py-20"
+            >
+                <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-5 lg:gap-16">
+                    <div className="lg:col-span-2">
+                        <ShieldCheck
+                            aria-hidden="true"
+                            className="mb-5 size-12 text-red-500"
+                        />
+                        <h2
+                            id="quality-heading"
+                            className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+                        >
+                            Our Commitment to Quality
+                        </h2>
+                    </div>
+                    <div className="space-y-5 leading-relaxed text-neutral-300 sm:text-lg lg:col-span-3">
+                        <p>
+                            At Redseal Safety, quality is at the heart of everything we do. We deliver professional, reliable health and safety training, consulting and compliance services in line with recognised industry standards.
+                        </p>
+                        <p>
+                            We strive to uphold the principles of <strong className="text-white">ISO 9001 Quality Management</strong> by focusing on customer satisfaction, consistency, continuous improvement, professionalism and effective service delivery.
+                        </p>
+                        <p>
+                            Our experienced facilitators use practical training to help individuals and organisations build the knowledge and skills they need to keep workplaces safe, compliant and productive.
+                        </p>
+                        <p className="border-l-4 border-red-500 pl-5 font-bold text-white">
+                            Redseal Safety – Committed to Quality, Driven by Excellence, Focused on Safety.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -1770,7 +1748,7 @@ function Home() {
                                             />
                                             <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
                                                 <a
-                                                    href="https://facebook.com"
+                                                    href={companyDetails.socialLinks.facebook}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     title={`Visit ${teamMemberItem.name} on Facebook`}
@@ -1804,7 +1782,7 @@ function Home() {
                                                     </svg>
                                                 </a>
                                                 <a
-                                                    href="https://x.com"
+                                                    href={companyDetails.socialLinks.x}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     title={`Visit ${teamMemberItem.name} on X`}
@@ -1824,7 +1802,7 @@ function Home() {
                                                     </svg>
                                                 </a>
                                                 <a
-                                                    href="https://instagram.com"
+                                                    href={companyDetails.socialLinks.instagram}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     title={`Visit ${teamMemberItem.name} on Instagram`}
@@ -1904,7 +1882,7 @@ function Home() {
                             </p>
                             <div className="mt-8 flex flex-wrap items-center gap-4">
                                 <a
-                                    href="/contact"
+                                    href="/bookings"
                                     title="Book safety training with Redseal"
                                     className="flex items-center gap-3 items-center justify-center rounded-xl bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700"
                                 >
@@ -2239,10 +2217,10 @@ function Home() {
                                             Headquarters Location
                                         </h4>
                                         <p className="mt-1 text-sm font-semibold text-neutral-900">
-                                            {redsealContactDetails.address}
+                                            {headquartersAddress}
                                         </p>
                                         <p className="text-xs text-neutral-500">
-                                            KwaZulu-Natal, South Africa
+                                            {companyDetails.province}, {companyDetails.country}
                                         </p>
                                     </div>
                                 </div>
@@ -2255,11 +2233,11 @@ function Home() {
                                             Phone Consultation
                                         </h4>
                                         <a
-                                            href="tel:+27842084966"
+                                            href={companyDetails.phoneLink}
                                             title="Call Redseal Headquarters"
                                             className="mt-1 block text-sm font-semibold text-neutral-900 transition-colors hover:text-red-600"
                                         >
-                                            {redsealContactDetails.phone}
+                                            {companyDetails.phone}
                                         </a>
                                         <p className="text-xs text-neutral-500">
                                             Direct advisory line
@@ -2275,11 +2253,11 @@ function Home() {
                                             Email Support
                                         </h4>
                                         <a
-                                            href="mailto:marketing@redsealsa.com"
+                                            href={`mailto:${companyDetails.email}`}
                                             title="Email Redseal Headquarters"
                                             className="mt-1 block text-sm font-semibold text-neutral-900 transition-colors hover:text-red-600"
                                         >
-                                            {redsealContactDetails.email}
+                                            {companyDetails.email}
                                         </a>
                                         <p className="text-xs text-neutral-500">
                                             Fast response guaranteed
@@ -2295,10 +2273,10 @@ function Home() {
                                             Operating Hours
                                         </h4>
                                         <p className="mt-1 text-sm font-semibold text-neutral-900">
-                                            {redsealContactDetails.hours}
+                                            {companyDetails.officeHours}
                                         </p>
                                         <p className="text-xs text-neutral-500">
-                                            Weekend training on request
+                                            {companyDetails.weekendHours}
                                         </p>
                                     </div>
                                 </div>
@@ -2308,8 +2286,8 @@ function Home() {
                         <div className="flex flex-col lg:col-span-5">
                             <div className="relative flex h-full min-h-[400px] w-full flex-col overflow-hidden rounded-3xl border border-neutral-200/80 bg-neutral-100 shadow-md">
                                 <iframe
-                                    src={redsealContactDetails.mapEmbed}
-                                    title="Google Map location of Redseal Safety Authority Headquarters in Westville, South Africa"
+                                    src={mapEmbed}
+                                    title={`Map of ${companyDetails.name} Headquarters in ${companyDetails.suburb}, ${companyDetails.country}`}
                                     className="h-full min-h-[380px] w-full flex-1 border-0"
                                     loading="lazy"
                                     allowFullScreen
@@ -2317,7 +2295,7 @@ function Home() {
                                 <div className="border-t border-neutral-200 bg-white p-4">
                                     <div className="flex items-center gap-2 text-xs font-semibold text-neutral-800">
                                         <MapPin className="h-4 w-4 text-red-600" />
-                                        <span>{redsealContactDetails.address}</span>
+                                        <span>{headquartersAddress}</span>
                                     </div>
                                 </div>
                             </div>
@@ -2356,7 +2334,7 @@ function Home() {
                             </p>
                             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
                                 <a
-                                    href="/contact"
+                                    href="/bookings"
                                     title="Book an appointment for accredited safety training"
                                     className="flex w-full items-center justify-center gap-2 rounded-full bg-red-600 px-8 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-red-600/30 transition-all duration-300 hover:bg-red-700 hover:shadow-red-600/50 active:scale-95 sm:w-auto min-[360px]:text-base"
                                 >
@@ -2390,7 +2368,7 @@ function Home() {
                 {renderStatisticsAndIntro()}
                 {renderAbout()}
                 {renderServicesSnapshot()}
-                {/* {renderQualityShowcase()} */}
+                {renderQualityShowcase()}
                 {renderTeam()}
                 {renderCustomerReviews()}
                 {renderFaq()}

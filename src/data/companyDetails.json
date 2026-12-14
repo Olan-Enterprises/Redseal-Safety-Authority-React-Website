@@ -1,0 +1,31 @@
+{
+    "name": "Redseal Safety Authority",
+    "headquartersAddress": "1 Mottramdale Road, Westwood, Westville, 3629",
+    "headquartersCoordinates": {
+        "latitude": -29.828124340956684,
+        "longitude": 30.95805984660077
+    },
+    "suburb": "Westville",
+    "city": "Durban",
+    "province": "KwaZulu-Natal",
+    "country": "South Africa",
+    "trainingAddress": null,
+    "phone": "(031) 109 5986",
+    "whatsappPhone": "(+27) 65 182 1614",
+    "phoneLink": "tel:+27651821614",
+    "whatsapp": "27651821614",
+    "email": "marketing@redsealsa.com",
+    "additionalEmails": [
+        "admin@redsealsa.com",
+        "taze@redsealsa.com"
+    ],
+    "officeHours": "Monday - Friday, 07:30 - 16:30",
+    "weekendHours": "Saturday: 07:30 - 12:00",
+    "currency": "ZAR",
+    "timeZone": "Africa/Johannesburg",
+    "socialLinks": {
+        "instagram": "https://instagram.com",
+        "facebook": "https://facebook.com",
+        "x": "https://x.com"
+    }
+}

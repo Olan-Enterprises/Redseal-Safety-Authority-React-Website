@@ -1,4 +1,4 @@
-import { redsealContactDetails } from "../contactDetails";
+import companyDetails from "../data/companyDetails.json";
 
 function WhatsAppIcon() {
     return (
@@ -26,7 +26,7 @@ function WhatsAppIcon() {
 
 function WhatsAppFloatingWidget({
     raised = false,
-    href = redsealContactDetails.whatsappLink
+    href = `https://wa.me/${companyDetails.whatsapp}`
 }) {
     return (
         <a

@@ -1,0 +1,18 @@
+.loading-screen {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-pending + .loading-screen {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .loading-screen {
+        transition: opacity 320ms ease-out, visibility 0s linear 320ms;
+    }
+}

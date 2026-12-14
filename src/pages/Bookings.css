@@ -1,0 +1,48 @@
+.training-filter {
+    border: 1px solid #d4d4d4;
+    border-radius: 0.85rem;
+    height: 3.1rem;
+    background: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: box-shadow 200ms, border-color 200ms;
+}
+
+.training-filter:hover {
+    border-color: #a3a3a3;
+}
+
+.training-filter:focus-visible {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px #dc26261f;
+    outline: none;
+}
+
+.course-card {
+    box-shadow: 0 5px 24px -12px rgb(0 0 0 / 10%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .course-card {
+        transition: box-shadow 320ms ease, transform 320ms ease, border-color 320ms ease;
+    }
+
+    .course-card:hover {
+        transform: translateY(-4px);
+        border-color: #d4d4d4;
+        box-shadow: 0 14px 40px -12px rgb(0 0 0 / 15%);
+    }
+}
+
+@media (max-width: 40rem) {
+    input.training-filter {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 23.75rem) {
+    .course-card .booking-primary {
+        padding-inline: 0.875rem;
+        font-size: 0.8125rem;
+    }
+}

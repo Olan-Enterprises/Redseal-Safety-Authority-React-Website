@@ -3,42 +3,20 @@ import { useRef, useState, useEffect } from "react";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Award, BriefcaseMedical, Building2, Calendar, CheckCircle2, ChevronLeft, ChevronRight, ClipboardCheck, Clock, Compass, Drill, FileSpreadsheet, Flame, FolderCheck, Hammer, HardHat, MapPin, Phone, Scale, ShieldAlert, ShieldCheck, Truck, Users } from "lucide-react";
 
 import Footer from "../components/Footer";
+import TrainingHero from "../components/TrainingHero";
 import TopNavigation from "../components/TopNavigation";
 
-const HERO_CAROUSEL_AUTO_CYCLE_MILLISECONDS = 7000;
-const HERO_CAROUSEL_PAUSE_MILLISECONDS = 3000;
+import companyDetails from "../data/companyDetails.json";
+import trainingCourses from "../data/trainingCourses.json";
+
+import { getCourse, formatPrice } from "../utilities/bookingCalculations";
+
 const LOGO_SLIDER_NORMAL_VELOCITY_PIXELS = 1.6;
 const LOGO_SLIDER_DECELERATION_FACTOR = 0.05;
 const LOGO_SLIDER_ACCELERATION_FACTOR = 0.05;
 const LOGO_SLIDER_ITEM_SPACING_PIXELS = 64;
 const COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS = 7000;
 
-const heroSpotlightSlides = [
-    {
-        category: "Accredited Safety Training",
-        title: "In-Premises & External Safety Courses",
-        description: "21+ accredited occupational health and safety short courses delivered at your workplace or our dedicated venue.",
-        badge: "Durban (031) Travel Included",
-        imageSource: "/src/assets/hero_slide_1.jpg",
-        imageAltText: "Redseal accredited safety instructors leading workplace training"
-    },
-    {
-        category: "OHS Consulting & Audits",
-        title: "Independent Audits, HIRA & Legal Advisory",
-        description: "Workplace inspections, risk assessments, compliance verification, and statutory advisory tailored to your site.",
-        badge: "Subject Matter Experts",
-        imageSource: "/src/assets/about_blueprints.jpg",
-        imageAltText: "Redseal safety consultant reviewing occupational compliance plans"
-    },
-    {
-        category: "Safety File Building",
-        title: "Turnkey Site-Specific Health & Safety Files",
-        description: "Custom-compiled compliance files structured for seamless principal contractor and Department of Labour sign-off.",
-        badge: "100% Site Ready",
-        imageSource: "/src/assets/about_inspectors.jpg",
-        imageAltText: "Safety inspectors verifying compiled workplace health and safety files"
-    }
-];
 const accreditationLogos = [
     {
         name: "QCTO - Quality Council for Trades and Occupations",
@@ -81,15 +59,20 @@ const accreditationLogos = [
         imageAltText: "Institute for Work at Height IWH logo"
     }
 ];
+const firstAidLevelTwo = getCourse("first-aid-level-02");
 const accreditedTrainingCourses = [
     {
-        id: "first-aid",
-        shortLabel: "First Aid",
-        title: "First Aid",
-        duration: "1–2 Days",
-        price: "R 1 200",
-        priceNote: "Level 1: R 950 (1 Day) • Level 2: R 1 200 (2 Days)",
-        description: "First Aid Training equips individuals with the essential knowledge and practical skills to respond quickly and effectively to injuries, illnesses, and medical emergencies. It prepares them to provide immediate assistance, preserve life, prevent a condition from worsening, and promote recovery until professional medical help arrives.",
+        ...getCourse("first-aid-level-01"),
+        shortLabel: "First Aid Level 01",
+        priceNote: (
+            <a
+                href={`/bookings?course=${firstAidLevelTwo.id}`}
+                title="Book First Aid Level 02"
+                className="underline underline-offset-4 transition-colors hover:text-white"
+            >
+                {firstAidLevelTwo.title} • {formatPrice(firstAidLevelTwo.price)} ({firstAidLevelTwo.duration})
+            </a>
+        ),
         modules: [
             "The Objective of First Aid",
             "Anatomy and Physiology",
@@ -98,18 +81,14 @@ const accreditedTrainingCourses = [
             "Primary Survey"
         ],
         moreNote: "and many more.",
-        imageSource: "/src/assets/services_snapshot_3.jpg",
         imageAltText: "First Aid emergency medical response and CPR training",
         Icon: BriefcaseMedical
     },
     {
-        id: "basic-firefighting",
+        ...getCourse("fire-level-01"),
         shortLabel: "Firefighting",
         title: "Basic Firefighting Training",
-        duration: "1/2 Day",
-        price: "R 750",
         priceNote: "Fire Level 01 • Per Person",
-        description: "Basic Firefighting Training teaches individuals how to prevent fires, identify hazards, safely use fire extinguishers, and respond effectively to fire emergencies.",
         modules: [
             "The Fire Triangle",
             "Classification of Fires",
@@ -118,18 +97,14 @@ const accreditedTrainingCourses = [
             "Fire Prevention Methods"
         ],
         moreNote: "and many more.",
-        imageSource: "/src/assets/services_snapshot_2.jpg",
         imageAltText: "Basic Firefighting hands-on fire extinguisher training",
         Icon: Flame
     },
     {
-        id: "she-rep",
+        ...getCourse("she-representative"),
         shortLabel: "SHE Rep",
         title: "SHE Rep Training",
-        duration: "1 Day",
-        price: "R 1 200",
         priceNote: "SHE Representative • Per Person",
-        description: "SHE Rep Training equips employees with the knowledge and skills to identify workplace hazards, report unsafe conditions, and promote Safety, Health, and Environmental (SHE) awareness to help maintain a safe and healthy working environment.",
         modules: [
             "SHE REP Duties",
             "OHS Act, 1993",
@@ -138,18 +113,14 @@ const accreditedTrainingCourses = [
             "Toolbox Topics and Register"
         ],
         moreNote: "OHS Act statutory alignment.",
-        imageSource: "/src/assets/hero_slide_4.jpg",
         imageAltText: "SHE Representative occupational safety training session",
         Icon: Users
     },
     {
-        id: "working-at-heights",
+        ...getCourse("work-at-heights"),
         shortLabel: "Working at Heights",
         title: "Working at Heights Training",
-        duration: "1/2 Day",
-        price: "R 700",
         priceNote: "Work at Heights • Per Person",
-        description: "Working at Heights Training equips individuals with the knowledge and skills to work safely at elevated heights, identify fall hazards, use fall protection equipment correctly, and prevent falls, injuries, and fatalities in the workplace.",
         modules: [
             "Correctly demonstrate how to put on a harness",
             "Principles of Fall Arrest and attachments",
@@ -158,18 +129,14 @@ const accreditedTrainingCourses = [
             "Understand the need for emergency planning and the effects of suspension trauma"
         ],
         moreNote: "and many more modules to learn.",
-        imageSource: "/src/assets/services_snapshot_1.jpg",
         imageAltText: "Working at Heights fall arrest and harness safety training",
         Icon: HardHat
     },
     {
-        id: "hira",
+        ...getCourse("hira"),
         shortLabel: "HIRA",
         title: "HIRA (Hazard Identification and Risk Assessment)",
-        duration: "1 Day",
-        price: "R 1 200",
         priceNote: "Risk Assessment • Per Person",
-        description: "HIRA (Hazard Identification and Risk Assessment) Training teaches individuals how to identify potential workplace hazards, evaluate the risks associated with them, and implement appropriate control measures to prevent accidents, injuries, and occupational illnesses while promoting a safer working environment.",
         modules: [
             "Understand the need for Risk Management",
             "The Processes involved in effective risk management",
@@ -178,18 +145,14 @@ const accreditedTrainingCourses = [
             "Develop personalized safe working procedures"
         ],
         moreNote: "and many more modules.",
-        imageSource: "/src/assets/services_snapshot_5.jpg",
         imageAltText: "Hazard Identification and Risk Assessment workplace safety audit",
         Icon: AlertTriangle
     },
     {
-        id: "confined-space",
+        ...getCourse("confined-space-work"),
         shortLabel: "Confined Space",
         title: "Confined Space Training",
-        duration: "1 Day",
-        price: "R 750",
         priceNote: "Confined Space Work • Per Person",
-        description: "Confined Space Training equips individuals with the knowledge and skills to identify confined space hazards, assess risks such as toxic gases, oxygen deficiency, and restricted entry or exit, and follow safe entry procedures, use appropriate protective equipment, and respond effectively to emergencies to prevent serious injuries and fatalities.",
         modules: [
             "Types of Confined Spaces",
             "Pre-Entry Requirements",
@@ -198,18 +161,13 @@ const accreditedTrainingCourses = [
             "Permits and Safe Practices"
         ],
         moreNote: "and many more modules to cover.",
-        imageSource: "/src/assets/hero_slide_2.jpg",
         imageAltText: "Confined Space hazard testing and safe entry training",
         Icon: ShieldAlert
     },
     {
-        id: "incident-investigation",
+        ...getCourse("incident-investigation"),
         shortLabel: "Incident Investigation",
-        title: "Incident Investigation",
-        duration: "1–2 Days",
-        price: "R 1 400",
         priceNote: "Root Cause & Annexure 1 • Per Person",
-        description: "Incident Investigation Training teaches individuals how to investigate workplace accidents and near misses, identify root causes, and implement corrective actions to prevent recurrence and improve workplace safety.",
         modules: [
             "Legislative framework of workplace health and safety",
             "Investigation Procedures",
@@ -218,18 +176,13 @@ const accreditedTrainingCourses = [
             "Consequences for non-compliance"
         ],
         moreNote: "and many more modules.",
-        imageSource: "/src/assets/about_inspectors.jpg",
         imageAltText: "Workplace incident investigation and Annexure 1 training",
         Icon: ClipboardCheck
     },
     {
-        id: "legal-liability",
+        ...getCourse("legal-liability"),
         shortLabel: "Legal Liability",
-        title: "Legal Liability",
-        duration: "1 Day",
-        price: "R 1 200",
         priceNote: "OHS Act Compliance • Per Person",
-        description: "Legal Liability Training educates individuals on their legal responsibilities under occupational health and safety legislation, including the consequences of non-compliance, negligence, and unsafe practices, to promote accountability and prevent workplace accidents.",
         modules: [
             "Driving Forces for Legal Compliance",
             "Criminal Liability - common law and legislation",
@@ -238,18 +191,14 @@ const accreditedTrainingCourses = [
             "Legal Compliance Management"
         ],
         moreNote: "and many more modules.",
-        imageSource: "/src/assets/services_snapshot_4.webp",
         imageAltText: "Legal Liability occupational health and safety workshop",
         Icon: Scale
     },
     {
-        id: "power-tools",
+        ...getCourse("power-tools"),
         shortLabel: "Power Tools",
         title: "Power Tool Training",
-        duration: "1/2 Day",
-        price: "R 950",
         priceNote: "Use & Maintenance • Per Person",
-        description: "Power Tool Training teaches employees how to operate, inspect, and maintain power tools safely and correctly. It covers tools such as drills, grinders, circular saws, and other electrical or battery-operated equipment. The training helps to prevent injuries at work and teaches employees to identify hazards and damaged equipment.",
         modules: [
             "Correctly use electric power tools",
             "Apply safety procedures",
@@ -258,18 +207,14 @@ const accreditedTrainingCourses = [
             "Power Tools Checklist"
         ],
         moreNote: "and many more modules to learn.",
-        imageSource: "/src/assets/services_snapshot_6.jpeg",
         imageAltText: "Safe operation and maintenance of electric power tools",
         Icon: Drill
     },
     {
-        id: "hand-tools",
+        ...getCourse("hand-tools"),
         shortLabel: "Hand Tools",
         title: "Hand Tools Training",
-        duration: "1/2 Day",
-        price: "R 700",
         priceNote: "Safe Handling & PPE • Per Person",
-        description: "Hand Tools Training teaches employees how to select, inspect, handle, and use hand tools safely and correctly. It helps workers identify damaged tools, recognise potential hazards, use the appropriate PPE, prevent injuries, and maintain tools properly to promote a safe and productive working environment.",
         modules: [
             "Inspections and checklist",
             "Electrical safety",
@@ -278,18 +223,14 @@ const accreditedTrainingCourses = [
             "Safe stacking and Storage"
         ],
         moreNote: "and many more modules to learn.",
-        imageSource: "/src/assets/hero_slide_3.jpg",
         imageAltText: "Hand tools inspection checklist and safe workplace practices",
         Icon: Hammer
     },
     {
-        id: "fall-protection-planner",
+        ...getCourse("fall-protection-planner"),
         shortLabel: "Fall Protection Planner",
         title: "Fall Protection Planner Training",
-        duration: "1–2 Days",
-        price: "R 1 800",
         priceNote: "Advanced Planning • Per Person",
-        description: "Fall Protection Plan Training teaches employees how to develop, understand, and implement a fall protection plan when working at heights. It covers identifying fall hazards, assessing risks, selecting suitable fall prevention and protection equipment, and planning emergency rescue procedures to prevent injuries and ensure workers' safety.",
         modules: [
             "Limitations of fall arrest equipment",
             "Perform risk assessments against a fall protection plan",
@@ -298,129 +239,13 @@ const accreditedTrainingCourses = [
             "Construction regulations"
         ],
         moreNote: "and many more modules to learn.",
-        imageSource: "/src/assets/quality_showcase.jpg",
         imageAltText: "Fall Protection Planner developing elevated rescue and safety plans",
         Icon: Compass
     }
 ];
-const coursePricelistItems = [
-    {
-        title: "SHE Representative",
-        duration: "1 day",
-        price: "R 1 200"
-    },
-    {
-        title: "Work at Heights",
-        duration: "1/2 day",
-        price: "R 700"
-    },
-    {
-        title: "Confined Space Work",
-        duration: "1 day",
-        price: "R 750"
-    },
-    {
-        title: "First Aid Level 01",
-        duration: "1 day",
-        price: "R 950"
-    },
-    {
-        title: "First Aid Level 02",
-        duration: "2 days",
-        price: "R 1 200"
-    },
-    {
-        title: "HIRA - Risk Assessment",
-        duration: "1 day",
-        price: "R 1 200"
-    },
-    {
-        title: "Incident Investigation",
-        duration: "1–2 days",
-        price: "R 1 400"
-    },
-    {
-        title: "Incident Management",
-        duration: "1–2 days",
-        price: "R 1 600"
-    },
-    {
-        title: "Incident Management + RCAT",
-        duration: "1–2 days",
-        price: "R 1 800"
-    },
-    {
-        title: "Scaffold Inspection",
-        duration: "1–2 days",
-        price: "R 1 200"
-    },
-    {
-        title: "Scaffold Erecting",
-        duration: "1 day",
-        price: "R 950"
-    },
-    {
-        title: "Legal Liability",
-        duration: "1 day",
-        price: "R 1 200"
-    },
-    {
-        title: "Fire Level 01",
-        duration: "1/2 day",
-        price: "R 750"
-    },
-    {
-        title: "Fall Protection Planner",
-        duration: "1–2 days",
-        price: "R 1 800"
-    },
-    {
-        title: "Store-man",
-        duration: "1–2 days",
-        price: "R 1 400"
-    },
-    {
-        title: "Stack & Storage",
-        duration: "1–2 days",
-        price: "R 1 200"
-    },
-    {
-        title: "Power Tool use & maintenance",
-        duration: "1/2 day",
-        price: "R 950"
-    },
-    {
-        title: "Hand Tools",
-        duration: "1/2 day",
-        price: "R 700"
-    },
-    {
-        title: "HCS - Hazardous Chemical Training",
-        duration: "1–2 days",
-        price: "R 1 200"
-    },
-    {
-        title: "Safety Officer",
-        duration: "2 weeks",
-        price: "R 15 000"
-    },
-    {
-        title: "Construction Supervisor",
-        duration: "1–2 days",
-        price: "R 1 800"
-    }
-];
 
 function Services() {
-    const [currentHeroSlideIndex, setCurrentHeroSlideIndex] = useState(0);
     const [currentCourseIndex, setCurrentCourseIndex] = useState(0);
-    const [courseProgressPercent, setCourseProgressPercent] = useState(0);
-    const heroProgressBarReference = useRef(null);
-    const isHeroHoveredReference = useRef(false);
-    const heroTimeRemainingReference = useRef(HERO_CAROUSEL_AUTO_CYCLE_MILLISECONDS);
-    const heroPauseMillisecondsReference = useRef(0);
-    const heroLastTimestampReference = useRef(0);
-    const heroAnimationFrameReference = useRef(null);
     const logoSliderTrackReference = useRef(null);
     const logoSliderFirstSetReference = useRef(null);
     const isLogoSliderHoveredReference = useRef(false);
@@ -428,74 +253,11 @@ function Services() {
     const logoSliderVelocityReference = useRef(LOGO_SLIDER_NORMAL_VELOCITY_PIXELS);
     const logoSliderSingleSetWidthReference = useRef(1800);
     const logoSliderAnimationFrameReference = useRef(null);
+    const courseProgressReference = useRef(null);
     const isCourseHoveredReference = useRef(false);
     const courseTimeRemainingReference = useRef(COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS);
     const courseLastTimestampReference = useRef(0);
     const courseAnimationFrameReference = useRef(null);
-
-    const triggerHeroPause = () => {
-        // Pauses automatic hero carousel transitions for three seconds after manual navigation.
-        // Parameters: None.
-        // Returns: undefined - Resets hero timer and progress bar width.
-        // Example return: undefined.
-
-        heroPauseMillisecondsReference.current = HERO_CAROUSEL_PAUSE_MILLISECONDS;
-        heroTimeRemainingReference.current = HERO_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-
-        if(heroProgressBarReference.current) heroProgressBarReference.current.style.width = "100%";
-    };
-
-    const handleNextHeroSlide = () => {
-        // Advances the hero carousel to the next spotlight slide.
-        // Parameters: None.
-        // Returns: undefined - Updates currentHeroSlideIndex state.
-        // Example return: undefined.
-
-        triggerHeroPause();
-        setCurrentHeroSlideIndex(previousIndex => (previousIndex + 1) % heroSpotlightSlides.length);
-    };
-
-    const handlePreviousHeroSlide = () => {
-        // Moves the hero carousel to the previous spotlight slide.
-        // Parameters: None.
-        // Returns: undefined - Updates currentHeroSlideIndex state.
-        // Example return: undefined.
-
-        triggerHeroPause();
-        setCurrentHeroSlideIndex(previousIndex => (previousIndex - 1 + heroSpotlightSlides.length) % heroSpotlightSlides.length);
-    };
-
-    const handleSelectHeroSlide = (targetIndex) => {
-        // Jumps the hero carousel to a specific slide index.
-        // Parameters: targetIndex (number) - Zero-based destination slide index.
-        // Returns: undefined - Updates currentHeroSlideIndex state.
-        // Example return: undefined.
-
-        triggerHeroPause();
-        setCurrentHeroSlideIndex(targetIndex);
-    };
-
-    const handleHeroMouseEnter = () => {
-        // Pauses hero carousel auto-advance while the pointer hovers over it.
-        // Parameters: None.
-        // Returns: undefined - Updates hover reference flag.
-        // Example return: undefined.
-
-        isHeroHoveredReference.current = true;
-        heroTimeRemainingReference.current = HERO_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-
-        if(heroProgressBarReference.current) heroProgressBarReference.current.style.width = "100%";
-    };
-
-    const handleHeroMouseLeave = () => {
-        // Resumes hero carousel countdown when the pointer leaves.
-        // Parameters: None.
-        // Returns: undefined - Updates hover flag and timestamp reference.
-        // Example return: undefined.
-
-        isHeroHoveredReference.current = false;
-        heroLastTimestampReference.current = performance.now();
-    };
 
     const handleLogoSliderMouseEnter = () => {
         // Triggers smooth deceleration of the accreditation logo slider on hover.
@@ -515,36 +277,44 @@ function Services() {
         isLogoSliderHoveredReference.current = false;
     };
 
-    const handleNextCourse = () => {
-        // Advances the accredited courses carousel to the next course and resets its progress ring.
+    const resetCourseProgress = () => {
+        // Restarts the course timer and clears the shared navigation progress border.
         // Parameters: None.
-        // Returns: undefined - Updates currentCourseIndex and courseProgressPercent.
+        // Returns: undefined.
         // Example return: undefined.
 
         courseTimeRemainingReference.current = COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-        setCourseProgressPercent(0);
+        courseLastTimestampReference.current = performance.now();
+        courseProgressReference.current?.setAttribute("stroke-dashoffset", "100");
+    };
+
+    const handleNextCourse = () => {
+        // Advances the accredited courses carousel to the next course and resets its navigation progress border.
+        // Parameters: None.
+        // Returns: undefined - Updates the active course and resets the progress border.
+        // Example return: undefined.
+
+        resetCourseProgress();
         setCurrentCourseIndex(previousIndex => (previousIndex + 1) % accreditedTrainingCourses.length);
     };
 
     const handlePreviousCourse = () => {
-        // Navigates the accredited courses carousel to the previous course and resets its progress ring.
+        // Navigates the accredited courses carousel to the previous course and resets its navigation progress border.
         // Parameters: None.
-        // Returns: undefined - Updates currentCourseIndex and courseProgressPercent.
+        // Returns: undefined - Updates the active course and resets the progress border.
         // Example return: undefined.
 
-        courseTimeRemainingReference.current = COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-        setCourseProgressPercent(0);
+        resetCourseProgress();
         setCurrentCourseIndex(previousIndex => (previousIndex - 1 + accreditedTrainingCourses.length) % accreditedTrainingCourses.length);
     };
 
     const handleSelectCourse = (targetIndex) => {
         // Selects a specific course in the accredited courses carousel and resets its cycle timer.
         // Parameters: targetIndex (number) - Zero-based index of the course to display.
-        // Returns: undefined - Updates currentCourseIndex and courseProgressPercent.
+        // Returns: undefined - Updates the active course and resets the progress border.
         // Example return: undefined.
 
-        courseTimeRemainingReference.current = COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-        setCourseProgressPercent(0);
+        resetCourseProgress();
         setCurrentCourseIndex(targetIndex);
     };
 
@@ -560,16 +330,22 @@ function Services() {
     const handleCourseMouseLeave = () => {
         // Resumes automatic advancement of the courses carousel when hover ends.
         // Parameters: None.
-        // Returns: undefined - Updates hover flag and timestamp reference.
+        // Returns: undefined - Updates the hover reference.
         // Example return: undefined.
 
         isCourseHoveredReference.current = false;
-        courseLastTimestampReference.current = performance.now();
     };
 
     useEffect(() => {
+        // Restores deep links after the lazy page mounts and starts smooth scrolling.
+        // No parameters. Returns cleanup, e.g. a function that destroys Lenis.
+
         const lenis = new Lenis();
+        const target = document.getElementById(window.location.hash.slice(1));
+
         let animationFrameId = null;
+
+        if(target) target.scrollIntoView();
 
         const handleRaf = (time) => {
             // Drives Lenis smooth scrolling on each browser animation frame.
@@ -584,56 +360,11 @@ function Services() {
         animationFrameId = requestAnimationFrame(handleRaf);
 
         return () => {
+            // Stops the scroll loop on unmount. No parameters, returns undefined.
+
             if(animationFrameId) cancelAnimationFrame(animationFrameId);
 
             lenis.destroy();
-        };
-    }, []);
-
-    useEffect(() => {
-        heroLastTimestampReference.current = performance.now();
-
-        const updateHeroFrame = (currentTimestamp) => {
-            // Updates the hero carousel timer, progress bar width, and auto-advance transitions.
-            // Parameters: currentTimestamp (number) - High-resolution animation frame timestamp.
-            // Returns: undefined - Updates DOM progress bar and slide state.
-            // Example return: undefined.
-
-            const deltaMilliseconds = currentTimestamp - heroLastTimestampReference.current;
-
-            heroLastTimestampReference.current = currentTimestamp;
-
-            if(isHeroHoveredReference.current) {
-                if(heroProgressBarReference.current) heroProgressBarReference.current.style.width = "100%";
-            }
-            else if(heroPauseMillisecondsReference.current > 0) {
-                heroPauseMillisecondsReference.current -= deltaMilliseconds;
-
-                if(heroProgressBarReference.current) heroProgressBarReference.current.style.width = "100%";
-            }
-            else {
-                heroTimeRemainingReference.current -= deltaMilliseconds;
-
-                const progressFraction = Math.max(0, Math.min(1, heroTimeRemainingReference.current / HERO_CAROUSEL_AUTO_CYCLE_MILLISECONDS));
-
-                if(heroProgressBarReference.current) heroProgressBarReference.current.style.width = `${progressFraction * 100}%`;
-
-                if(heroTimeRemainingReference.current <= 0) {
-                    heroTimeRemainingReference.current = HERO_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-
-                    if(heroProgressBarReference.current) heroProgressBarReference.current.style.width = "100%";
-
-                    setCurrentHeroSlideIndex(previousIndex => (previousIndex + 1) % heroSpotlightSlides.length);
-                }
-            }
-
-            heroAnimationFrameReference.current = requestAnimationFrame(updateHeroFrame);
-        };
-
-        heroAnimationFrameReference.current = requestAnimationFrame(updateHeroFrame);
-
-        return () => {
-            if(heroAnimationFrameReference.current) cancelAnimationFrame(heroAnimationFrameReference.current);
         };
     }, []);
 
@@ -696,9 +427,9 @@ function Services() {
         courseLastTimestampReference.current = performance.now();
 
         const updateCourseFrame = (currentTimestamp) => {
-            // Drives the countdown progress ring and automatic cycling for the accredited courses carousel.
+            // Drives the navigation progress border and automatic cycling for the accredited courses carousel.
             // Parameters: currentTimestamp (number) - High-resolution animation frame timestamp.
-            // Returns: undefined - Updates courseProgressPercent and currentCourseIndex.
+            // Returns: undefined - Updates the progress border and active course.
             // Example return: undefined.
 
             const deltaMilliseconds = currentTimestamp - courseLastTimestampReference.current;
@@ -709,14 +440,13 @@ function Services() {
                 courseTimeRemainingReference.current -= deltaMilliseconds;
 
                 if(courseTimeRemainingReference.current <= 0) {
-                    courseTimeRemainingReference.current = COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS;
-                    setCourseProgressPercent(0);
+                    resetCourseProgress();
                     setCurrentCourseIndex(previousIndex => (previousIndex + 1) % accreditedTrainingCourses.length);
                 }
                 else {
-                    const elapsedMilliseconds = COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS - courseTimeRemainingReference.current;
+                    const remainingPercent = (courseTimeRemainingReference.current / COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS) * 100;
 
-                    setCourseProgressPercent((elapsedMilliseconds / COURSE_CAROUSEL_AUTO_CYCLE_MILLISECONDS) * 100);
+                    courseProgressReference.current?.setAttribute("stroke-dashoffset", String(remainingPercent));
                 }
             }
 
@@ -729,113 +459,6 @@ function Services() {
             if(courseAnimationFrameReference.current) cancelAnimationFrame(courseAnimationFrameReference.current);
         };
     }, []);
-
-    const renderHeroCarousel = () => {
-        // Renders the hero spotlight carousel with zoom animation, inset controls, and bottom progress bar.
-        // Parameters: None.
-        // Returns: JSX.Element - The rendered hero spotlight carousel.
-        // Example return: <div className="relative h-[24rem]...">...</div>.
-
-        return (
-            <div
-                onMouseEnter={handleHeroMouseEnter}
-                onMouseLeave={handleHeroMouseLeave}
-                className="relative h-[24rem] w-full min-w-0 overflow-hidden rounded-3xl bg-neutral-950 shadow-2xl sm:h-[27rem]"
-            >
-                <div
-                    className="flex h-full w-full transition-transform duration-700 ease-in-out"
-                    style={{
-                        transform: `translateX(-${currentHeroSlideIndex * 100}%)`
-                    }}
-                >
-                    {
-                        heroSpotlightSlides.map((slideItem, slideIndex) => {
-                            const isSelected = currentHeroSlideIndex === slideIndex;
-
-                            return (
-                                <div
-                                    key={`${slideItem.title}-${slideIndex}`}
-                                    className="relative h-full w-full min-w-full basis-full flex-shrink-0 overflow-hidden"
-                                >
-                                    <img
-                                        src={slideItem.imageSource}
-                                        alt={slideItem.imageAltText}
-                                        className="h-full w-full select-none object-cover will-change-transform"
-                                        style={{
-                                            transform: isSelected ? "scale(1.10)" : "scale(1.00)",
-                                            transition: isSelected ? "transform 7000ms ease-out" : "transform 700ms ease-in-out"
-                                        }}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/15" />
-                                    <div className="absolute top-4 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-white/25 bg-neutral-950/75 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md">
-                                        <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                                        <span>{slideItem.badge}</span>
-                                    </div>
-                                    <div className="absolute right-4 bottom-5 left-4 z-10 sm:right-6 sm:bottom-6 sm:left-6">
-                                        <div className="w-full rounded-2xl border border-white/15 bg-neutral-950/80 p-4 shadow-xl backdrop-blur-md">
-                                            <p className="text-xs font-bold uppercase tracking-wider text-red-400">
-                                                {slideItem.category}
-                                            </p>
-                                            <h2 className="mt-1 text-lg font-extrabold tracking-tight text-white sm:text-xl">
-                                                {slideItem.title}
-                                            </h2>
-                                            <p className="mt-1 text-xs leading-relaxed text-neutral-300 sm:text-sm">
-                                                {slideItem.description}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })
-                    }
-                </div>
-                <div className="absolute top-4 left-4 z-20 flex select-none flex-col items-center gap-2.5 rounded-full border border-white/20 bg-neutral-900/75 p-1.5 text-white shadow-xl backdrop-blur-md">
-                    <button
-                        type="button"
-                        title="Next service highlight slide"
-                        onClick={handleNextHeroSlide}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:bg-red-600 active:scale-95"
-                    >
-                        <ChevronRight className="h-4 w-4" />
-                    </button>
-                    <div className="flex flex-col items-center gap-2 py-0.5">
-                        {
-                            heroSpotlightSlides.map((slideItem, slideIndex) => {
-                                const isSelected = currentHeroSlideIndex === slideIndex;
-
-                                return (
-                                    <button
-                                        key={`hero-slide-dot-${slideIndex}`}
-                                        type="button"
-                                        title={`View ${slideItem.category}`}
-                                        onClick={() => handleSelectHeroSlide(slideIndex)}
-                                        className={`rounded-full transition-all duration-300 ${isSelected ? "h-2.5 w-2.5 scale-110 bg-red-600 ring-2 ring-red-400 ring-offset-1 ring-offset-neutral-900" : "h-2 w-2 bg-white/40 hover:scale-125 hover:bg-white"}`}
-                                    />
-                                );
-                            })
-                        }
-                    </div>
-                    <button
-                        type="button"
-                        title="Previous service highlight slide"
-                        onClick={handlePreviousHeroSlide}
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:bg-red-600 active:scale-95"
-                    >
-                        <ChevronLeft className="h-4 w-4" />
-                    </button>
-                </div>
-                <div className="absolute right-0 bottom-0 left-0 z-20 h-1 bg-neutral-900/50">
-                    <div
-                        ref={heroProgressBarReference}
-                        className="h-full bg-red-600 transition-none"
-                        style={{
-                            width: "100%"
-                        }}
-                    />
-                </div>
-            </div>
-        );
-    };
 
     const renderAccreditationLogoSlider = () => {
         // Renders the infinite grayscale accreditation logo marquee beneath the hero section.
@@ -902,58 +525,25 @@ function Services() {
     };
 
     const renderHero = () => {
-        // Renders the services hero section with heading, primary actions, spotlight carousel, and grayscale accreditations slider.
-        // Parameters: None.
-        // Returns: JSX.Element - The rendered services hero section.
-        // Example return: <section className="w-full bg-white pt-6 pb-8">...</section>.
+        // Introduces Redseal's services and course links. No parameters, returns JSX, e.g. <TrainingHero />.
 
         return (
-            <section className="w-full bg-white pt-6 pb-8 sm:pt-8 sm:pb-12">
-                <div className="mx-auto w-full px-3 min-[360px]:px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                        <div className="flex flex-col items-start lg:col-span-6">
-                            <div className="flex items-center gap-2">
-                                <span className="h-0.5 w-6 rounded-full bg-red-500" />
-                                <p className="text-xs font-bold uppercase tracking-wider text-red-500 sm:text-sm">
-                                    Redseal Safety Authority • Services
-                                </p>
-                            </div>
-                            <h1 className="mt-3 text-3xl font-extrabold tracking-tight leading-tight text-neutral-900 min-[360px]:text-4xl sm:text-5xl sm:leading-[3.4rem]">
-                                Accredited Safety Training, Consulting &amp;{" "}
-                                <strong className="shimmer-text-red">Safety Files</strong>
-                            </h1>
-                            <div className="mt-5 flex gap-3.5">
-                                <div className="w-[0.2rem] flex-shrink-0 rounded-full bg-red-600" />
-                                <p className="text-sm leading-relaxed text-neutral-600 sm:text-base lg:text-lg">
-                                    In-premises and external accredited safety training, independent OHS compliance audits, and turnkey site-specific Health &amp; Safety Files engineered for zero-harm workplaces.
-                                </p>
-                            </div>
-                            <div className="mt-8 flex flex-wrap items-center gap-4">
-                                <a
-                                    href="#courses"
-                                    title="Browse accredited safety training courses"
-                                    className="inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-red-600/25 transition-all hover:bg-red-700 active:scale-95 sm:text-base"
-                                >
-                                    <span>Explore Courses</span>
-                                    <ArrowRight className="h-4 w-4" />
-                                </a>
-                                <a
-                                    href="#pricelist"
-                                    title="View the 2026 March Updated Course Pricelist"
-                                    className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-7 py-3.5 text-sm font-semibold text-neutral-800 shadow-xs transition-all hover:border-neutral-400 hover:bg-neutral-50 active:scale-95 sm:text-base"
-                                >
-                                    <FileSpreadsheet className="h-4 w-4 text-red-600" />
-                                    <span>2026 Pricelist</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div className="w-full min-w-0 lg:col-span-6">
-                            {renderHeroCarousel()}
-                        </div>
-                    </div>
-                </div>
-                {renderAccreditationLogoSlider()}
-            </section>
+            <TrainingHero
+                photo="/src/assets/about_inspectors.jpg"
+                heading="Safety"
+                emphasis="services."
+                description="Train your team, check workplace compliance or get a safety file tailored to your site. We work at your premises or our training centre."
+                action="Explore courses"
+            >
+                <a
+                    href="#pricelist"
+                    title="View the 2026 training price list"
+                    className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 transition-colors hover:text-red-200 hover:underline"
+                >
+                    <FileSpreadsheet className="size-4" />
+                    2026 price list
+                </a>
+            </TrainingHero>
         );
     };
 
@@ -966,7 +556,7 @@ function Services() {
         return (
             <section
                 id="services-overview"
-                className="w-full bg-white py-14 sm:py-16"
+                className="scroll-mt-36 w-full bg-white py-14 sm:py-16"
             >
                 <div className="mx-auto w-full px-3 min-[360px]:px-4 sm:px-6 lg:px-8">
                     <div className="mb-10 max-w-3xl">
@@ -981,7 +571,10 @@ function Services() {
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                        <div className="group relative flex min-h-[21rem] flex-col justify-between overflow-hidden rounded-3xl bg-neutral-950 p-7 text-white shadow-xl sm:p-8 lg:col-span-7">
+                        <div
+                            id="training"
+                            className="scroll-mt-36 target:ring-2 target:ring-red-500 target:ring-offset-4 group relative flex min-h-[21rem] flex-col justify-between overflow-hidden rounded-3xl bg-neutral-950 p-7 text-white shadow-xl sm:p-8 lg:col-span-7"
+                        >
                             <img
                                 src="/src/assets/services_snapshot_1.jpg"
                                 alt="Redseal accredited workplace safety training"
@@ -1034,7 +627,10 @@ function Services() {
                                 </div>
                             </div>
                         </div>
-                        <div className="flex flex-col justify-between rounded-3xl border border-neutral-200/80 bg-neutral-50 p-7 shadow-xs transition-all duration-300 hover:border-red-300 hover:bg-white hover:shadow-lg sm:p-8 lg:col-span-5">
+                        <div
+                            id="consulting"
+                            className="scroll-mt-36 target:ring-2 target:ring-red-500 target:ring-offset-4 flex flex-col justify-between rounded-3xl border border-neutral-200/80 bg-neutral-50 p-7 shadow-xs transition-all duration-300 hover:border-red-300 hover:bg-white hover:shadow-lg sm:p-8 lg:col-span-5"
+                        >
                             <div>
                                 <div className="flex items-center justify-between gap-4">
                                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 text-red-600">
@@ -1076,7 +672,10 @@ function Services() {
                                 </a>
                             </div>
                         </div>
-                        <div className="relative overflow-hidden rounded-3xl bg-neutral-950 p-7 text-white shadow-xl sm:p-8 lg:col-span-12">
+                        <div
+                            id="safety-files"
+                            className="scroll-mt-36 target:ring-2 target:ring-red-500 target:ring-offset-4 relative overflow-hidden rounded-3xl bg-neutral-950 p-7 text-white shadow-xl sm:p-8 lg:col-span-12"
+                        >
                             <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-red-600/20 blur-3xl" />
                             <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                                 <div className="lg:col-span-7">
@@ -1139,7 +738,7 @@ function Services() {
         return (
             <section
                 id="courses"
-                className="w-full border-t border-neutral-200/70 bg-white py-14 sm:py-20"
+                className="scroll-mt-36 w-full border-t border-neutral-200/70 bg-white py-14 sm:py-20"
             >
                 <div className="mx-auto w-full px-3 min-[360px]:px-4 sm:px-6 lg:px-8">
                     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -1154,79 +753,51 @@ function Services() {
                                 Most Requested <strong className="shimmer-text-red">Accredited Courses</strong>
                             </h2>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <div className="relative flex h-11 w-11 items-center justify-center">
-                                <svg
-                                    className="pointer-events-none absolute inset-0 -rotate-90"
-                                    width="44"
-                                    height="44"
-                                    viewBox="0 0 44 44"
-                                >
-                                    <circle
-                                        cx="22"
-                                        cy="22"
-                                        r="19"
-                                        className="stroke-neutral-200"
-                                        strokeWidth="2"
-                                        fill="none"
-                                    />
-                                    <circle
-                                        cx="22"
-                                        cy="22"
-                                        r="19"
-                                        className="stroke-red-600 transition-[stroke-dashoffset] duration-150 ease-linear"
-                                        strokeWidth="2"
-                                        fill="none"
-                                        strokeDasharray={120}
-                                        strokeDashoffset={120 - (120 * courseProgressPercent) / 100}
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
-                                <button
-                                    type="button"
-                                    onClick={handlePreviousCourse}
-                                    title="Previous accredited course"
-                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-700 shadow-xs transition-colors hover:bg-neutral-50 hover:text-red-600 active:scale-95"
-                                >
-                                    <ChevronLeft className="h-5 w-5" />
-                                </button>
-                            </div>
-                            <div className="relative flex h-11 w-11 items-center justify-center">
-                                <svg
-                                    className="pointer-events-none absolute inset-0 -rotate-90"
-                                    width="44"
-                                    height="44"
-                                    viewBox="0 0 44 44"
-                                >
-                                    <circle
-                                        cx="22"
-                                        cy="22"
-                                        r="19"
-                                        className="stroke-neutral-200"
-                                        strokeWidth="2"
-                                        fill="none"
-                                    />
-                                    <circle
-                                        cx="22"
-                                        cy="22"
-                                        r="19"
-                                        className="stroke-red-600 transition-[stroke-dashoffset] duration-150 ease-linear"
-                                        strokeWidth="2"
-                                        fill="none"
-                                        strokeDasharray={120}
-                                        strokeDashoffset={120 - (120 * courseProgressPercent) / 100}
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
-                                <button
-                                    type="button"
-                                    onClick={handleNextCourse}
-                                    title="Next accredited course"
-                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-700 shadow-xs transition-colors hover:bg-neutral-50 hover:text-red-600 active:scale-95"
-                                >
-                                    <ChevronRight className="h-5 w-5" />
-                                </button>
-                            </div>
+                        <div className="relative flex h-12 w-27 items-center justify-center gap-1.5 rounded-full bg-white shadow-sm">
+                            <svg
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0"
+                                width="108"
+                                height="48"
+                                viewBox="0 0 108 48"
+                            >
+                                <path
+                                    d="M54 1 H84 A23 23 0 0 1 84 47 H24 A23 23 0 0 1 24 1 Z"
+                                    className="stroke-neutral-200"
+                                    strokeWidth="2"
+                                    fill="none"
+                                />
+                                <path
+                                    ref={courseProgressReference}
+                                    d="M54 1 H84 A23 23 0 0 1 84 47 H24 A23 23 0 0 1 24 1 Z"
+                                    className="stroke-red-600"
+                                    strokeWidth="2"
+                                    fill="none"
+                                    pathLength="100"
+                                    strokeDasharray="100"
+                                    strokeDashoffset="100"
+                                />
+                            </svg>
+                            <button
+                                type="button"
+                                onClick={handlePreviousCourse}
+                                title="Previous accredited course"
+                                className="relative flex size-9 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-red-500 active:scale-95"
+                            >
+                                <ChevronLeft className="size-5" />
+                            </button>
+                            <span
+                                aria-hidden="true"
+                                className="h-5 w-px bg-neutral-200"
+                            />
+                            <button
+                                type="button"
+                                onClick={handleNextCourse}
+                                title="Next accredited course"
+                                className="relative flex size-9 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-red-500 active:scale-95"
+                            >
+                                <ChevronRight className="size-5" />
+                            </button>
                         </div>
                     </div>
                     <div className="mb-6 flex flex-wrap gap-2">
@@ -1240,11 +811,7 @@ function Services() {
                                         type="button"
                                         title={`View details for ${courseItem.title}`}
                                         onClick={() => handleSelectCourse(courseIndex)}
-                                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                                            isSelected ?
-                                            "bg-neutral-950 text-white shadow-sm" :
-                                            "border border-neutral-300 bg-white text-neutral-800 hover:border-red-500 hover:text-red-600"
-                                        }`}
+                                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${isSelected ? "bg-neutral-950 text-white shadow-sm" : "border border-neutral-300 bg-white text-neutral-800 hover:border-red-500 hover:text-red-600"}`}
                                     >
                                         <span>{courseItem.shortLabel}</span>
                                     </button>
@@ -1271,7 +838,7 @@ function Services() {
                                     >
                                         <div className="relative h-64 overflow-hidden sm:h-80 lg:col-span-5 lg:h-auto">
                                             <img
-                                                src={courseItem.imageSource}
+                                                src={courseItem.image}
                                                 alt={courseItem.imageAltText}
                                                 className="h-full w-full object-cover"
                                             />
@@ -1290,7 +857,7 @@ function Services() {
                                                     </span>
                                                     <div>
                                                         <span className="text-2xl font-black text-white sm:text-3xl">
-                                                            {courseItem.price}
+                                                            {formatPrice(courseItem.price)}
                                                         </span>
                                                         <span className="ml-1.5 text-xs font-medium text-neutral-400">
                                                             / person
@@ -1301,7 +868,7 @@ function Services() {
                                                     {courseItem.title}
                                                 </h3>
                                                 <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                                                    {courseItem.description}
+                                                    {courseItem.details || courseItem.description}
                                                 </p>
                                                 <p className="mt-5 text-xs font-bold uppercase tracking-wider text-red-400">
                                                     What the course offers:
@@ -1330,7 +897,7 @@ function Services() {
                                                     {courseItem.priceNote}
                                                 </span>
                                                 <a
-                                                    href="/bookings"
+                                                    href={`/bookings?course=${courseItem.id}`}
                                                     title={`Book ${courseItem.title}`}
                                                     className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-xs font-bold text-white shadow-md shadow-red-600/30 transition-all hover:bg-red-700 active:scale-95 sm:text-sm"
                                                 >
@@ -1349,8 +916,43 @@ function Services() {
         );
     };
 
+    const renderCourseRow = courseRow => {
+        // Links a price list entry directly to its booking panel.
+        // Parameters: courseRow (object) - A course from the shared training catalogue.
+        // Returns: JSX.Element - The course name, duration and price.
+        // Example return: <a href="/bookings?course=hira">...</a>.
+
+        return (
+            <a
+                key={courseRow.id}
+                href={`/bookings?course=${courseRow.id}`}
+                title={`Book ${courseRow.title}`}
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-neutral-900/70 px-4 py-3.5 transition-colors hover:border-red-500/40 hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-red-500 sm:px-5"
+            >
+                <div className="min-w-0">
+                    <p className="text-sm font-bold text-white sm:text-base">
+                        {courseRow.title}
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-neutral-400">
+                        <Clock className="h-3.5 w-3.5 text-red-500" />
+                        <span className="capitalize">{courseRow.duration}</span>
+                    </p>
+                </div>
+                <span className="flex shrink-0 items-center gap-2">
+                    <span className="rounded-xl bg-white/10 px-3.5 py-1.5 text-sm font-extrabold text-white">
+                        {formatPrice(courseRow.price)}
+                    </span>
+                    <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 text-neutral-400 transition duration-200 group-hover:text-red-500 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    />
+                </span>
+            </a>
+        );
+    };
+
     const renderCoursePricelist = () => {
-        // Renders the compact dark 2026 March Updated Course List pricelist with all 21 courses and Durban travel note.
+        // Renders the compact dark Course List pricelist with all 21 courses and Durban travel note.
         // Parameters: None.
         // Returns: JSX.Element - The rendered 2026 course pricelist section.
         // Example return: <section id="pricelist" className="my-10 w-full bg-black py-16 text-white">...</section>.
@@ -1358,7 +960,7 @@ function Services() {
         return (
             <section
                 id="pricelist"
-                className="my-10 w-full bg-black py-16 text-white"
+                className="scroll-mt-36 my-10 w-full bg-black py-16 text-white"
             >
                 <div className="mx-auto w-full px-3 min-[360px]:px-4 sm:px-6 lg:px-8">
                     <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -1383,27 +985,7 @@ function Services() {
                         </a>
                     </div>
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                        {
-                            coursePricelistItems.map((courseRow, rowIndex) => (
-                                <div
-                                    key={`${courseRow.title}-${rowIndex}`}
-                                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-neutral-900/70 px-5 py-3.5 transition-colors hover:border-red-500/40 hover:bg-neutral-900"
-                                >
-                                    <div className="min-w-0">
-                                        <p className="truncate text-sm font-bold text-white sm:text-base">
-                                            {courseRow.title}
-                                        </p>
-                                        <p className="mt-0.5 flex items-center gap-1.5 text-xs text-neutral-400">
-                                            <Clock className="h-3.5 w-3.5 text-red-500" />
-                                            <span className="capitalize">{courseRow.duration}</span>
-                                        </p>
-                                    </div>
-                                    <span className="shrink-0 rounded-xl bg-white/10 px-3.5 py-1.5 text-sm font-extrabold text-white">
-                                        {courseRow.price}
-                                    </span>
-                                </div>
-                            ))
-                        }
+                        {trainingCourses.map(renderCourseRow)}
                     </div>
                     <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-red-500/25 bg-neutral-900/90 p-5">
                         <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
@@ -1449,12 +1031,12 @@ function Services() {
                                     <span>Book Now</span>
                                 </a>
                                 <a
-                                    href="tel:+27842084966"
-                                    title="Call Redseal Safety Authority on (+27) 84 208 4966"
+                                    href={companyDetails.phoneLink}
+                                    title={`Call Redseal Safety Authority on ${companyDetails.phone}`}
                                     className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 active:scale-95 sm:w-auto sm:text-base"
                                 >
                                     <Phone className="h-5 w-5" />
-                                    <span>Call (+27) 84 208 4966</span>
+                                    <span>Call {companyDetails.phone}</span>
                                 </a>
                             </div>
                         </div>
@@ -1469,6 +1051,7 @@ function Services() {
             <TopNavigation />
             <main className="flex-1 overflow-x-hidden">
                 {renderHero()}
+                {renderAccreditationLogoSlider()}
                 {renderCoreServicesBento()}
                 {renderMostRequestedCourses()}
                 {renderCoursePricelist()}

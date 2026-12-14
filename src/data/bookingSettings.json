@@ -1,0 +1,14 @@
+{
+    "cartExpiryDays": 7,
+    "minimumNoticeDays": 0,
+    "allowWeekendStarts": true,
+    "unavailableDates": [],
+    "minimumTrainees": 1,
+    "maximumTrainees": null,
+    "travel": {
+        "ratePerKilometre": 7.00,
+        "includedRadiusKilometres": null,
+        "returnJourney": true,
+        "maximumDistanceKilometres": null
+    }
+}

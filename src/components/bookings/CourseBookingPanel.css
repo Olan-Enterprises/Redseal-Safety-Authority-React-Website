@@ -1,0 +1,32 @@
+.course-booking-panel .course-stepper {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: 0.5rem;
+    color: var(--color-red-600);
+    transition: background-color 180ms;
+}
+
+.course-booking-panel .course-stepper:hover:enabled {
+    background-color: var(--color-red-50);
+}
+
+.course-booking-panel .course-stepper:disabled {
+    color: var(--color-neutral-400);
+    cursor: default;
+}
+
+.course-booking-panel input[type="number"] {
+    appearance: textfield;
+}
+
+.course-booking-panel input::-webkit-inner-spin-button,
+.course-booking-panel input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.course-booking-panel footer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
