@@ -165,28 +165,28 @@ const aboutSections = [
 const teamMembers = [
     {
         name: "Taze Cockman",
-        position: "RedSeal CEO",
+        position: "OHS SHEQ Consultant/Manager",
         imageSource: "src/assets/team_member_ceo.jpeg",
         imageAltText: "Taze Cockman, Chief Executive Officer at Redseal",
         isCeo: true
     },
     {
         name: "Bryce Carries",
-        position: "Marketing Manager",
+        position: "Marketing Manager/OHS SHEQ Facilitator",
         imageSource: "src/assets/team_member_1.jpeg",
         imageAltText: "Bryce Carries",
         isCeo: false
     },
     {
         name: "Megan Pearse",
-        position: "Administrator Officer",
+        position: "SHE Administrator Officer",
         imageSource: "src/assets/team_member_3.jpeg",
         imageAltText: "Megan Pearse",
         isCeo: false
     },
     {
         name: "Ethol Canterbury",
-        position: "Civil Engineer",
+        position: "Civil Technical Engineer",
         imageSource: "src/assets/team_member_2.jpeg",
         imageAltText: "Ethol Canterbury",
         isCeo: false
