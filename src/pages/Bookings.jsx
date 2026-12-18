@@ -12,13 +12,13 @@ import firstAidPhoto from "../assets/gallery/classroom-training/first-aid-practi
 import "./Bookings.css";
 
 const categories = [...new Set(trainingCourses.map(course => course.category))].sort();
-const durations = ["½ day", "1 day", "1–2 days", "2 days", "2 weeks"];
+const durations = ["½ day", "1 day", "1-2 days", "2 days", "2 weeks"];
 const priceRanges = {
     "Under R1 000": [0, 999],
-    "R1 000 – R1 499": [1000, 1499],
+    "R1 000 - R1 499": [1000, 1499],
     "R1 500 and up": [1500, Infinity]
 };
-const sortOptions = ["Name A–Z", "Price low to high", "Price high to low", "Shortest first"];
+const sortOptions = ["Name A-Z", "Price low to high", "Price high to low", "Shortest first"];
 const filters = [
     {
         name: "category",
@@ -137,7 +137,7 @@ function Bookings() {
         // Orders two catalogue entries by name, price or approximate duration.
         // Parameters: first and second (courses). Returns a difference, e.g. -1 for first before second.
 
-        if(selection.sort === "Name A–Z") return first.title.localeCompare(second.title);
+        if(selection.sort === "Name A-Z") return first.title.localeCompare(second.title);
         if(selection.sort === "Price low to high") return first.price - second.price;
         if(selection.sort === "Price high to low") return second.price - first.price;
 

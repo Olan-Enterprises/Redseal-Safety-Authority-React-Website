@@ -110,8 +110,8 @@ function Contact() {
                                 <p className="font-semibold text-neutral-900">Email us</p>
                                 <ul className="mt-1 space-y-1">
                                     {
-                                        contactEmails.map(email => (
-                                            <li key={email}>
+                                        contactEmails.map((email, index) => (
+                                            <li key={`${email}-${index}`}>
                                                 <a
                                                     href={`mailto:${email}`}
                                                     title={`Email ${email}`}

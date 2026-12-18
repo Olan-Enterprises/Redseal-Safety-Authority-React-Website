@@ -1,13 +1,11 @@
 import Lenis from "lenis";
 import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { ArrowRight, ArrowUpRight, Biohazard, BookBookmark, BriefcaseMedical, Calendar, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Drill, Flame, HardHat, History, Mail, MapPin, Phone, Plus, Quote, Scale, ShieldCheck, Star, Target, Telescope, UserGroup } from "lucide-react";
-
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
 import TopNavigation from "../components/TopNavigation";
 import WhatsAppFloatingWidget from "../components/WhatsAppFloatingWidget";
 import ScrollToTopFloatingWidget from "../components/ScrollToTopFloatingWidget";
-
 import companyDetails from "../data/companyDetails.json";
 
 const CAROUSEL_AUTO_CYCLE_MILLISECONDS = 7000;
@@ -28,7 +26,7 @@ const tickerPhrases = [
 ];
 const carouselSlides = [
     {
-        imageSource: "src/assets/hero_slide_1.jpg",
+        imageSource: "src/assets/hero_slide_1.jpeg",
         imageAltText: "Safety supervisors inspecting construction blueprints on site",
         description: "Redseal delivers premier accredited occupational health, safety, and compliance training solutions designed to protect your workforce, elevate workplace standards, and ensure full regulatory compliance."
     },
@@ -45,7 +43,7 @@ const carouselSlides = [
     {
         imageSource: "src/assets/hero_slide_4.jpg",
         imageAltText: "Redseal professional safety consultation team meeting with client",
-        description: "Ready to elevate your workplace compliance or schedule custom corporate group training? Contact our certified safety advisors today for prompt quotes and customized safety packages."
+        description: "Ready to elevate your workplace compliance or schedule custom corporate group training? Contact our certified safety advisors today for prompt quotes and customised safety packages."
     }
 ];
 const statisticsItems = [
@@ -1013,15 +1011,10 @@ function Home() {
                     </p>
                 </div>
                 <div className="flex items-center gap-3.5">
-                    {/* <img
-                        src="src/assets/hero_avatars.jpg"
-                        alt="Redseal accredited safety specialists and trainers"
-                        className="h-10 w-auto rounded-full object-contain"
-                    /> */}
                     <div className="flex flex-col flex-wrap gap-3 min-[480px]:flex-row min-[480px]:items-center">
                         <div className="flex flex-col text-base font-bold text-neutral-900 min-[360px]:text-[1.25rem]">
                             <p>Training & consulting,</p>
-                            <p>the professional way</p>
+                            <p>the professional way!</p>
                         </div>
                         <ul
                             data-hero-icons=""
@@ -1058,9 +1051,10 @@ function Home() {
                     <a
                         href="/bookings"
                         title="Book accredited safety training with Redseal"
-                        className="inline-flex items-center justify-center rounded-full bg-red-600 px-8 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 active:scale-95"
+                        className="inline-flex items-center gap-2 justify-center rounded-full bg-red-600 px-8 py-3.5 text-base font-semibold text-white ransition-all hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 active:scale-95"
                     >
                         Book Now
+                        <Calendar className="size-5" />
                     </a>
                     <a
                         href={companyDetails.phoneLink}
@@ -1076,9 +1070,6 @@ function Home() {
 
     const renderInfiniteTextSlider = () => {
         // Renders the full-width ticker beneath the hero that scrolls text infinitely from right to left.
-        // Parameters: None.
-        // Returns: JSX.Element - The rendered infinite text slider ticker element.
-        // Example return: <div className="relative w-full...">...</div>.
 
         const phraseSets = [0, 1, 2, 3];
 
@@ -1114,7 +1105,7 @@ function Home() {
                                                 marginRight: `${TICKER_PHRASE_SPACING_PIXELS}px`
                                             }}
                                         >
-                                            <span className="text-[8rem] font-black tracking-widest text-neutral-400 uppercase">
+                                            <span className="sm:text-[8rem] text-[6rem] font-black tracking-widest text-neutral-400 uppercase">
                                                 {phraseText}
                                             </span>
                                             <span
@@ -1307,7 +1298,7 @@ function Home() {
                                         <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2 rounded-xl border border-white/40 bg-white/95 px-3 py-1 shadow-md backdrop-blur-xs min-[360px]:left-4">
                                             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                                             <span className="text-xs font-bold text-neutral-900">
-                                                10+ Yrs Field Experience
+                                                10+ Years of Field Experience
                                             </span>
                                         </div>
                                     </div>
@@ -1319,19 +1310,15 @@ function Home() {
                             className="flex min-w-0 flex-col gap-4 lg:col-span-7 xl:col-span-7"
                         >
                             {
-                                aboutSections.map(aboutSection => {
+                                aboutSections.map((aboutSection, index) => {
                                     const isExpanded = expandedAboutSection === aboutSection.key;
                                     const headingId = `about-${aboutSection.key}-heading`;
                                     const panelId = `about-${aboutSection.key}-panel`;
 
                                     return (
                                         <article
-                                            key={aboutSection.key}
-                                            className={`overflow-hidden rounded-2xl border transition-colors ${
-                                                isExpanded ?
-                                                "border-red-200 bg-white shadow-lg shadow-red-950/5" :
-                                                "border-neutral-200 bg-white/80 hover:border-red-200"
-                                            }`}
+                                            key={`${aboutSection.key}-${index}`}
+                                            className={`overflow-hidden rounded-2xl border transition-colors ${ isExpanded ? "border-red-200 bg-white shadow-lg shadow-red-950/5" : "border-neutral-200 bg-white/80 hover:border-red-200"}`}
                                         >
                                             <h3>
                                                 <button
@@ -1343,9 +1330,7 @@ function Home() {
                                                     onClick={() => handleToggleAboutSection(aboutSection.key)}
                                                     className="group flex w-full items-center gap-4 px-4 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red-500 sm:px-6"
                                                 >
-                                                    <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                                                        isExpanded ? "bg-red-600 text-white" : "bg-red-50 text-red-600 group-hover:bg-red-100"
-                                                    }`}>
+                                                    <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors ${isExpanded ? "bg-red-600 text-white" : "bg-red-50 text-red-600 group-hover:bg-red-100"}`}>
                                                         <aboutSection.Icon className="size-5" />
                                                     </span>
                                                     <span className="flex-1 text-lg font-bold tracking-tight text-neutral-950 sm:text-xl">
@@ -1419,9 +1404,6 @@ function Home() {
 
     const renderServicesSnapshot = () => {
         // Renders the animated expanding services snapshot carousel, course highlights, and corporate consultation call-to-action block.
-        // Parameters: None.
-        // Returns: JSX.Element - The rendered services snapshot section element.
-        // Example return: <section className="home-surface-dark my-10 w-full bg-neutral-950 py-16 text-white sm:py-12">...</section>.
 
         return (
             <section
@@ -1656,7 +1638,7 @@ function Home() {
                     <div className="lg:col-span-2">
                         <ShieldCheck
                             aria-hidden="true"
-                            className="mb-5 size-12 text-red-500"
+                            className="size-16 text-red-500"
                         />
                         <h2
                             id="quality-heading"
@@ -1676,7 +1658,7 @@ function Home() {
                             Our experienced facilitators use practical training to help individuals and organisations build the knowledge and skills they need to keep workplaces safe, compliant and productive.
                         </p>
                         <p className="border-l-4 border-red-500 pl-5 font-bold text-white">
-                            Redseal Safety – Committed to Quality, Driven by Excellence, Focused on Safety.
+                            Redseal Safety - Committed to Quality, Driven by Excellence, Focused on Safety.
                         </p>
                     </div>
                 </div>
@@ -1686,9 +1668,6 @@ function Home() {
 
     const renderTeam = () => {
         // Renders the key leadership and team members section featuring executive showcase and social profiles.
-        // Parameters: None.
-        // Returns: JSX.Element - The rendered team showcase section element.
-        // Example return: <section className="w-full bg-white">...</section>.
 
         return (
             <section
