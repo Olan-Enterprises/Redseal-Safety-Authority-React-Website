@@ -62,7 +62,7 @@
         "id": "incident-investigation",
         "title": "Incident Investigation",
         "category": "Risk & incidents",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1400,
         "description": "Investigate accidents and near misses, record evidence and identify what needs to change to prevent a recurrence.",
         "details": "Incident Investigation Training teaches individuals how to investigate workplace accidents and near misses, identify root causes, and implement corrective actions to prevent recurrence and improve workplace safety.",
@@ -72,7 +72,7 @@
         "id": "incident-management",
         "title": "Incident Management",
         "category": "Risk & incidents",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1600,
         "description": "Coordinate the response to a workplace incident, from initial reporting to follow-up and corrective action.",
         "image": "/src/assets/hero_slide_4.jpg"
@@ -81,7 +81,7 @@
         "id": "incident-management-rcat",
         "title": "Incident Management + RCAT",
         "category": "Risk & incidents",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1800,
         "description": "Combine incident management with root cause analysis to understand contributing factors and prevent repeat incidents.",
         "image": "/src/assets/about_blueprints.jpg"
@@ -90,7 +90,7 @@
         "id": "scaffold-inspection",
         "title": "Scaffold Inspection",
         "category": "Working at heights",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1200,
         "description": "Learn what to look for when inspecting scaffolds and how to document defects and report unsafe conditions.",
         "image": "/src/assets/hero_slide_3.jpg"
@@ -128,7 +128,7 @@
         "id": "fall-protection-planner",
         "title": "Fall Protection Planner",
         "category": "Working at heights",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1800,
         "description": "Learn to develop a fall protection plan covering risk assessment, equipment selection and emergency rescue.",
         "details": "Fall Protection Plan Training teaches employees how to develop, understand, and implement a fall protection plan when working at heights. It covers identifying fall hazards, assessing risks, selecting suitable fall prevention and protection equipment, and planning emergency rescue procedures to prevent injuries and ensure workers' safety.",
@@ -138,7 +138,7 @@
         "id": "store-man",
         "title": "Store-man",
         "category": "Tools & storage",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1400,
         "description": "Learn how to receive, store and issue materials safely while maintaining an orderly storeroom and accurate records.",
         "image": "/src/assets/hero_slide_2.jpg"
@@ -147,7 +147,7 @@
         "id": "stack-and-storage",
         "title": "Stack & Storage",
         "category": "Tools & storage",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1200,
         "description": "Assess storage areas, recognise unstable loads and learn how to stack materials safely while keeping access routes clear.",
         "image": "/src/assets/about_inspectors.jpg"
@@ -176,7 +176,7 @@
         "id": "hazardous-chemical-training",
         "title": "HCS - Hazardous Chemical Training",
         "category": "Workplace safety",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1200,
         "description": "Recognise chemical hazards, read labels and safety data sheets, and understand precautions for handling and storage.",
         "image": "/src/assets/services_snapshot_5.jpg"
@@ -194,7 +194,7 @@
         "id": "construction-supervisor",
         "title": "Construction Supervisor",
         "category": "Workplace safety",
-        "duration": "1–2 days",
+        "duration": "1-2 days",
         "price": 1800,
         "description": "Learn to plan site activities, brief teams on hazards and supervise safe working practices on construction projects.",
         "image": "/src/assets/about_blueprints.jpg"
