@@ -1,9 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, ChevronDown, Mail, MapPin, Menu, Phone, ReceiptText, ShoppingCart } from "lucide-react";
-
 import { useCart } from "../hooks/useCart";
 import companyDetails from "../data/companyDetails.json";
-
 import "./TopNavigation.css";
 
 const popularServices = [
@@ -23,7 +21,16 @@ const popularServices = [
         photo: "/src/assets/about_blueprints.jpg"
     }
 ];
-const { headquartersAddress, city, suburb, email, phone, phoneLink, whatsapp, socialLinks } = companyDetails;
+const {
+    headquartersAddress,
+    city,
+    suburb,
+    email,
+    phone,
+    phoneLink,
+    whatsapp,
+    socialLinks
+} = companyDetails;
 const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(headquartersAddress)}`;
 const navigationLinks = [
     {
@@ -85,6 +92,7 @@ function ServicesNavigation() {
         // Cancels a pending dismissal and expands the cards. No parameters, returns undefined.
 
         window.clearTimeout(closeTimer.current);
+
         setExpanded(true);
     };
 
@@ -92,6 +100,7 @@ function ServicesNavigation() {
         // Collapses the cards after navigation or focus loss. No parameters, returns undefined.
 
         window.clearTimeout(closeTimer.current);
+
         setExpanded(false);
     };
 
@@ -99,6 +108,7 @@ function ServicesNavigation() {
         // Toggles the card panel for keyboard and touch users. No parameters, returns undefined.
 
         if(expanded) closeMenu();
+
         else openMenu();
     };
 
@@ -139,6 +149,7 @@ function ServicesNavigation() {
             if(event.key !== "Escape") return;
 
             if(menuReference.current.contains(document.activeElement)) toggleReference.current.focus();
+
             setExpanded(false);
         };
 
@@ -380,9 +391,6 @@ function TopNavigation() {
 
     const renderBottomSection = () => {
         // Renders the white main navigation bar with logo, links, and action button.
-        // Parameters: None.
-        // Returns: JSX.Element - The rendered bottom navigation bar element.
-        // Example return: <div className="w-full border-b...">...</div>.
 
         return (
             <div className="relative w-full border-b border-slate-200 bg-white px-4">
@@ -396,21 +404,21 @@ function TopNavigation() {
                             onClick={() => setIsSidebarOpen(previousState => !previousState)}
                             className="inline-flex items-center justify-center rounded-lg border border-slate-300 p-2 text-slate-900 transition hover:border-red-600 hover:text-red-600 lg:hidden"
                         >
-                            <Menu className="w-4 h-4" />
+                            <Menu className="w-4 h-4 text-slate-00" />
                         </button>
                         <a
                             href="/"
                             title="Home"
-                            className="flex items-center gap-3"
+                            className="flex items-center sm:gap-3"
                         >
                             <img
                                 src="/src/assets/RedSeal Logo Transparent.png"
                                 alt="Redseal SA Logo"
-                                className="size-14 object-contain sm:size-20"
+                                className="size-16 object-contain sm:size-20"
                             />
                             <div className="flex flex-col leading-tight">
-                                <span className="text-3xl font-semibold tracking-tight">
-                                    Redseal
+                                <span className="sm:text-3xl font-semibold tracking-tight text-2xl">
+                                    Redseal SA
                                 </span>
                                 <span className="text-[10px] font-semibold text-slate-500 sm:text-sm">
                                     Subject Matter Experts
